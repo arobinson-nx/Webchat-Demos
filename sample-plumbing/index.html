@@ -520,68 +520,7 @@
     </div>
   </footer>
 
-  <!-- ===== DEMO CALLING: opens Google Voice in a pop-up window, on a second monitor if available =====
-       Set DEMO_CALL_NUMBER to the NEXT number (digits only, with country code).
-       On phones and tablets, the links dial normally instead. -->
-  <script>
-    (function () {
-      var DEMO_CALL_NUMBER = "15550100187";   // <-- change to your NEXT number, e.g. "16025551234"
-      var USE_GOOGLE_VOICE_POPUP = false;      // set to false to go back to normal phone links
-      var OPEN_ON_OTHER_MONITOR = true;       // Chrome/Edge: open the pop-up on a second monitor if one is connected
-      var FOCUS_POPUP = false;                // false keeps the website in front; true brings Google Voice forward
-
-      var isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-      var screenDetails = null;
-      var canManageWindows = OPEN_ON_OTHER_MONITOR && "getScreenDetails" in window;
-
-      function loadScreens() {
-        return window.getScreenDetails().then(function (d) { screenDetails = d; }).catch(function () {});
-      }
-      if (canManageWindows && navigator.permissions) {
-        navigator.permissions.query({ name: "window-management" })
-          .then(function (p) { if (p.state === "granted") loadScreens(); })
-          .catch(function () {});
-      }
-
-      function popupPosition(w, h) {
-        if (screenDetails && screenDetails.screens.length > 1) {
-          var current = screenDetails.currentScreen;
-          var other = screenDetails.screens.find(function (s) { return s !== current; }) || current;
-          return { left: other.availLeft + other.availWidth - w - 40, top: other.availTop + 80 };
-        }
-        return { left: window.screenX + window.outerWidth - w - 40, top: window.screenY + 80 };
-      }
-
-      document.querySelectorAll('a[href^="tel:"]').forEach(function (link) {
-        link.setAttribute("href", "tel:+" + DEMO_CALL_NUMBER);
-        if (!USE_GOOGLE_VOICE_POPUP || isTouch) return;
-        link.addEventListener("click", function (e) {
-          e.preventDefault();
-          var w = 420, h = 720;
-          var pos = popupPosition(w, h);
-          var url = "https://voice.google.com/u/0/calls?a=nc,%2B" + DEMO_CALL_NUMBER;
-          var popup = window.open(url, "googleVoiceDemo",
-            "popup=yes,width=" + w + ",height=" + h + ",left=" + pos.left + ",top=" + pos.top);
-          if (!popup) return;
-          if (FOCUS_POPUP) popup.focus();
-          if (canManageWindows && !screenDetails) loadScreens();
-        });
-      });
-    })();
-  </script>
-
   <!-- ===== PASTE NEXT CHAT WIDGET SNIPPET BELOW THIS LINE ===== -->
-<!-- Start of NextivaCX Widget -->
-<script type="module">
-window.thrioParams = {
-  "protocol": "https",
-  "host": "uw1-1.prod.nextiva.io",
-  "tenantId": "adamrobinsonprodnexarscale",
-  "campaignId": "6b0ef86ca191573c2828f841",
-  "surveyId": "6b296d8f92e5d09074d71cac"
-};
-</script>
-<script src="https://storage.googleapis.com/thrio-public-prod-files/thriowidgets-1.4.6.js" type="module"></script>
-<!-- End of NextivaCX Widget -->
+
 </body>
 </html>
