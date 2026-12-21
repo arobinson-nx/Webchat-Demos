@@ -4,47 +4,534 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Copperline Plumbing</title>
+  <title>Drain Rangers Plumbing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* ===== DEMO SETTINGS: change the brand color here ===== */
-    :root { --brand:#1d4ed8; }
-    body { margin:0; font:16px/1.6 system-ui, sans-serif; color:#1b1f24; }
-    header { display:flex; justify-content:space-between; align-items:center;
-             padding:16px 24px; border-bottom:1px solid #e5e7eb; }
-    .logo { font-weight:700; font-size:20px; color:var(--brand); }
-    nav a { margin-left:20px; color:#374151; text-decoration:none; }
-    .hero { background:var(--brand); color:#fff; padding:80px 24px; text-align:center; }
-    .hero h1 { margin:0 0 12px; font-size:40px; }
-    .btn { display:inline-block; margin-top:20px; padding:12px 28px; background:#fff;
-           color:var(--brand); border-radius:8px; font-weight:600; text-decoration:none; }
-    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-             gap:20px; max-width:960px; margin:48px auto; padding:0 24px; }
-    .card { border:1px solid #e5e7eb; border-radius:12px; padding:24px; }
-    .card h3 { margin-top:0; color:var(--brand); }
-    footer { text-align:center; padding:32px; color:#6b7280; font-size:14px; }
+    /* ===== DEMO SETTINGS: change brand name, phone and colors here ===== */
+    :root{
+      --cobalt:#4a67e6;    /* accent blue: icons, links */
+      --hero:#dbe6ff;      /* pastel sky: hero background */
+      --navy:#24325a;      /* soft navy: text */
+      --orange:#ffb38a;    /* pastel peach: CTAs and emergencies */
+      --lilac:#ebe7ff;     /* pastel lilac: club panel */
+      --sky:#f1f5ff;       /* light tint */
+      --ink:#24325a;
+      --muted:#5b6785;
+      --line:#dce3f2;
+      --paper:#ffffff;
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font:17px/1.6 "Manrope",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+    h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;font-stretch:118%;line-height:1.05;margin:0;color:var(--navy)}
+    h1{font-weight:900}
+    h2{font-size:clamp(28px,4vw,42px);font-weight:850;letter-spacing:-.015em}
+    h3{font-size:19px;font-weight:700;font-stretch:105%;line-height:1.2}
+    p{margin:0}
+    a{color:inherit}
+    a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+    .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+    .sample{font-size:13px;color:var(--muted)}
+
+    /* Top strip */
+    .strip{background:var(--navy);color:#fff;font-size:14px}
+    .strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+    .strip strong{color:var(--orange)}
+    .strip a{text-decoration:none;font-weight:700}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:78px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+    .brand svg{width:46px;height:46px;flex:none}
+    .brand b{display:block;font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:900;font-size:21px;color:var(--navy);line-height:1;letter-spacing:-.01em}
+    .brand small{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:4px;white-space:nowrap}
+    nav{display:flex;gap:26px}
+    nav a{text-decoration:none;font-weight:600;color:var(--ink);white-space:nowrap}
+    nav a:hover{color:var(--cobalt)}
+    .head-cta{display:flex;align-items:center;gap:14px}
+    .phone{font-weight:800;text-decoration:none;color:var(--navy);white-space:nowrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:12px;font-weight:800;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;white-space:nowrap;font-family:inherit}
+    .btn-orange{background:var(--orange);color:var(--navy)}
+    .btn-orange:hover{background:#ffc4a3}
+    .btn-ghost{border-color:var(--navy);color:var(--navy)}
+    .btn-ghost:hover{background:rgba(255,255,255,.55)}
+    .btn-navy{background:var(--navy);color:#fff}
+    .btn-navy:hover{background:var(--cobalt)}
+
+    /* Hero */
+    .hero{background:var(--hero);color:var(--navy);position:relative;overflow:hidden}
+    .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding-top:64px;padding-bottom:110px;position:relative;z-index:1}
+    .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.7);border:1px solid #c8d6fb;padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px;margin-bottom:22px}
+    .badge i{width:8px;height:8px;border-radius:50%;background:#f07c3e;display:block}
+    .hero h1{color:var(--navy);font-size:clamp(40px,6vw,70px);letter-spacing:-.025em}
+    .hero .lede{font-size:19px;color:#45537a;margin:22px 0 32px;max-width:32em}
+    .hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+    .promises{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;padding:0;list-style:none;font-weight:700;font-size:15px}
+    .promises li{display:flex;align-items:center;gap:8px}
+    .promises svg{width:20px;height:20px;color:var(--cobalt);flex:none}
+    .mascot{width:100%;max-width:520px;justify-self:end;display:block}
+    .rotor{transform-origin:310px 40px;animation:spin .28s linear infinite}
+    .tail-rotor{transform-origin:118px 82px;animation:spin2 .2s linear infinite}
+    .sway{transform-origin:300px 132px;animation:sway 3.6s ease-in-out infinite}
+    @keyframes spin{0%{transform:scaleX(1)}50%{transform:scaleX(.15)}100%{transform:scaleX(1)}}
+    @keyframes spin2{to{transform:rotate(360deg)}}
+    @keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rotor,.tail-rotor,.sway{animation:none}}
+    .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:90px;display:block}
+
+    /* Trust band */
+    .trust{border-bottom:1px solid var(--line)}
+    .trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:30px;padding-bottom:30px}
+    .trust .wrap > div{display:flex;gap:12px;align-items:center}
+    .trust svg{width:34px;height:34px;color:var(--cobalt);flex:none}
+    .trust b{display:block;color:var(--navy);font-size:16px}
+    .trust span{font-size:14px;color:var(--muted)}
+
+    section.block{padding:88px 0}
+    .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+    .head p{color:var(--muted);max-width:34em}
+
+    /* Services */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .svc{border:1.5px solid var(--line);border-radius:var(--radius);padding:28px;text-decoration:none;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s}
+    .svc:hover{border-color:var(--cobalt)}
+    .svc svg{width:40px;height:40px;color:var(--cobalt)}
+    .svc p{color:var(--muted);font-size:16px}
+    .svc .more{margin-top:auto;padding-top:8px;font-weight:800;color:var(--cobalt);font-size:15px}
+    .svc.urgent{background:var(--orange);border-color:var(--orange)}
+    .svc.urgent h3,.svc.urgent .more,.svc.urgent svg{color:var(--navy)}
+    .svc.urgent p{color:#5a3420}
+
+    /* Emergency steps */
+    .emergency{background:var(--sky)}
+    .emergency .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+    .tag{display:inline-block;background:var(--orange);color:var(--navy);font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px;margin-bottom:16px}
+    .emergency .intro p{margin:16px 0 28px;color:var(--muted)}
+    .steps{list-style:none;margin:0;padding:0;display:grid;gap:16px;counter-reset:s}
+    .steps li{background:#fff;border-radius:var(--radius);padding:22px 22px 22px 78px;position:relative;counter-increment:s}
+    .steps li::before{content:counter(s);position:absolute;left:22px;top:20px;width:40px;height:40px;border-radius:12px;background:var(--cobalt);color:#fff;display:grid;place-items:center;font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:900;font-size:18px}
+    .steps b{display:block;color:var(--navy);font-size:17px;margin-bottom:2px}
+    .steps span{color:var(--muted);font-size:15px}
+
+    /* Offers */
+    .offers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .offer{border:2px dashed var(--cobalt);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:8px;background:#fff}
+    .offer .amt{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:900;font-size:42px;color:var(--cobalt);line-height:1}
+    .offer p{color:var(--muted);font-size:15px}
+    .offer .fine{font-size:12px;color:var(--muted);margin-top:auto;padding-top:12px}
+
+    /* Club */
+    .club{background:var(--lilac);color:var(--navy);border-radius:24px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+    .club h2{color:var(--navy)}
+    .club p{color:var(--muted);margin:14px 0 26px}
+    .perks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+    .perks li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.75);border-radius:12px;padding:16px 18px}
+    .perks svg{width:22px;height:22px;color:var(--cobalt);flex:none;margin-top:2px}
+    .perks b{display:block}
+    .perks span{color:var(--muted);font-size:15px}
+
+    /* Reviews */
+    .rating{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy)}
+    .stars{color:#f29a5b;letter-spacing:2px;font-size:20px}
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .review{margin:0;background:var(--sky);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:14px}
+    .review blockquote{margin:0;font-size:17px}
+    .review footer{margin-top:auto;font-size:14px;color:var(--muted)}
+    .review footer b{color:var(--navy);display:block;font-size:15px}
+
+    /* Area / contact */
+    .area{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+    .towns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+    .towns li{border:1.5px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:600;font-size:15px}
+    .hours{border:1.5px solid var(--line);border-radius:20px;padding:32px}
+    .hours dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin:18px 0 24px}
+    .hours dt{font-weight:700;color:var(--navy)}
+    .hours dd{margin:0;color:var(--muted)}
+    .hours .ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+    /* Footer */
+    .foot{background:var(--navy);color:#aab6d6;padding:56px 0 40px;font-size:15px}
+    .foot .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+    .foot h4{color:#fff;font-family:"Archivo",sans-serif;font-stretch:115%;font-size:16px;margin:0 0 12px}
+    .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+    .foot a{text-decoration:none}
+    .foot a:hover{color:#fff}
+    .foot .brand b{color:#fff}
+    .foot .brand small{color:#aab6d6}
+    .legal{max-width:1180px;margin:40px auto 0;padding:24px 20px 0;border-top:1px solid rgba(255,255,255,.12);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+    /* Responsive */
+    @media (max-width:1180px){ nav{gap:18px} .brand small{display:none} }
+    @media (max-width:1040px){ nav{display:none} }
+    @media (max-width:960px){
+      .hero .wrap,.emergency .wrap,.club,.area{grid-template-columns:1fr}
+      .mascot{justify-self:center;max-width:420px}
+      .services,.offers,.reviews{grid-template-columns:1fr 1fr}
+      .trust .wrap{grid-template-columns:1fr 1fr}
+      .foot .wrap{grid-template-columns:1fr 1fr}
+      .club{padding:36px}
+    }
+    @media (max-width:620px){
+      body{font-size:16px}
+      header .wrap{height:68px}
+      .head-cta .btn{display:none}
+      .services,.offers,.reviews,.trust .wrap,.foot .wrap{grid-template-columns:1fr}
+      .hero .wrap{padding-top:44px;padding-bottom:90px}
+      section.block{padding:64px 0}
+      .club{padding:28px 22px;border-radius:18px}
+      .strip .hide-sm{display:none}
+    }
   </style>
 </head>
 <body>
+
+  <div class="strip">
+    <div class="wrap">
+      <span><strong>24/7 emergency rescue</strong><span class="hide-sm"> · No extra charge for nights or weekends</span></span>
+      <a href="tel:5550100187">Call (555) 010-0187</a>
+    </div>
+  </div>
+
   <header>
-    <div class="logo">Copperline Plumbing</div>
-    <nav><a href="#">Services</a><a href="#">Service Area</a><a href="#">Contact</a></nav>
+    <div class="wrap">
+      <a class="brand" href="#" aria-label="Drain Rangers Plumbing home">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 2l19 6v14c0 12-8.5 20-19 24C13.5 42 5 34 5 22V8z" fill="#4a67e6"/>
+          <path d="M24 12c5 6.5 9 10.5 9 16a9 9 0 0 1-18 0c0-5.5 4-9.5 9-16z" fill="#ffa477"/>
+          <path d="M20 29a4 4 0 0 0 4 4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span><b>DRAIN RANGERS</b><small>Plumbing · Drains · Water Heaters</small></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#emergency">Emergencies</a>
+        <a href="#offers">Offers</a>
+        <a href="#club">Ranger Club</a>
+        <a href="#area">Service area</a>
+      </nav>
+      <div class="head-cta">
+        <a class="phone" href="tel:5550100187">(555) 010-0187</a>
+        <a class="btn btn-orange" href="#book">Book online</a>
+      </div>
+    </div>
   </header>
 
-  <section class="hero">
-    <h1>Fast, honest plumbing repairs</h1>
-    <div>Residential and commercial · (555) 010-0187</div>
-    <a class="btn" href="#">Schedule a visit</a>
-  </section>
+  <main>
+    <section class="hero" id="book">
+      <div class="wrap">
+        <div>
+          <span class="badge"><i></i>Rangers on call right now</span>
+          <h1>Plumbing trouble? We drop in fast.</h1>
+          <p class="lede">Licensed plumbers for homes and small businesses. Same-day visits, upfront prices, and a real answer any hour you reach out.</p>
+          <div class="ctas">
+            <a class="btn btn-orange" href="#book">Book a visit</a>
+            <a class="btn btn-ghost" href="tel:5550100187">Call (555) 010-0187</a>
+          </div>
+          <ul class="promises">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>No trip charge</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>Upfront, flat-rate pricing</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>1-year workmanship guarantee</li>
+          </ul>
+        </div>
 
-  <section class="cards">
-    <div class="card"><h3>Leaks and repairs</h3>Faucets, pipes, toilets, and fixtures.</div>
-    <div class="card"><h3>Water heaters</h3>Repair, replacement, and tankless installs.</div>
-    <div class="card"><h3>Emergency service</h3>Burst pipes and backups, day or night.</div>
-  </section>
+        <!-- Mascot: Ranger rappelling from the rescue helicopter (original illustration) -->
+        <svg class="mascot" viewBox="0 0 520 500" role="img" aria-label="Drain Rangers mascot, a plumber in a ranger hat rappelling from a rescue helicopter with a wrench">
+          <!-- clouds -->
+          <g fill="#ffffff" opacity=".8">
+            <ellipse cx="80" cy="200" rx="70" ry="22"/><ellipse cx="120" cy="186" rx="44" ry="22"/>
+            <ellipse cx="450" cy="300" rx="60" ry="18"/><ellipse cx="480" cy="288" rx="36" ry="18"/>
+            <ellipse cx="150" cy="420" rx="50" ry="15"/>
+          </g>
+          <!-- helicopter -->
+          <g>
+            <rect x="306" y="40" width="8" height="20" rx="3" fill="#24325a"/>
+            <g class="rotor"><rect x="150" y="34" width="320" height="10" rx="5" fill="#24325a"/></g>
+            <rect x="118" y="82" width="112" height="15" rx="7" fill="#ffa477"/>
+            <path d="M104 58 L126 58 L136 96 L114 96 Z" fill="#ffa477"/>
+            <g class="tail-rotor"><rect x="116" y="66" width="4" height="32" rx="2" fill="#24325a"/><rect x="102" y="80" width="32" height="4" rx="2" fill="#24325a"/></g>
+            <path d="M218 92 Q218 58 270 58 H342 Q396 58 404 96 Q396 132 342 134 H262 Q218 130 218 92Z" fill="#ffa477"/>
+            <path d="M350 66 Q388 70 396 96 H350 Z" fill="#cfe0ff"/>
+            <rect x="262" y="70" width="58" height="52" rx="8" fill="#24325a"/>
+            <rect x="228" y="96" width="22" height="6" rx="3" fill="#fff" opacity=".9"/>
+            <circle cx="372" cy="116" r="9" fill="#fff"/>
+            <path d="M372 110c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z" fill="#4a67e6"/>
+            <path d="M262 134 L254 152 M350 134 L358 152" stroke="#24325a" stroke-width="5" stroke-linecap="round"/>
+            <path d="M236 152 H376 Q386 152 390 144" stroke="#24325a" stroke-width="6" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- rope + ranger (sways) -->
+          <g class="sway">
+            <line x1="300" y1="120" x2="300" y2="402" stroke="#ffd27a" stroke-width="5" stroke-linecap="round"/>
+            <!-- legs -->
+            <path d="M286 430 L272 470" stroke="#ffa477" stroke-width="17" stroke-linecap="round"/>
+            <path d="M312 430 L338 456" stroke="#ffa477" stroke-width="17" stroke-linecap="round"/>
+            <ellipse cx="266" cy="476" rx="15" ry="9" fill="#24325a"/>
+            <ellipse cx="346" cy="462" rx="15" ry="9" fill="#24325a" transform="rotate(30 346 462)"/>
+            <!-- body: orange jumpsuit -->
+            <rect x="270" y="360" width="60" height="78" rx="22" fill="#ffa477"/>
+            <!-- harness -->
+            <path d="M276 370 L324 420 M324 370 L276 420" stroke="#24325a" stroke-width="6" stroke-linecap="round"/>
+            <rect x="272" y="404" width="56" height="9" rx="4" fill="#24325a"/>
+            <circle cx="300" cy="402" r="7" fill="none" stroke="#c7cfe6" stroke-width="4"/>
+            <!-- arm up gripping rope -->
+            <path d="M318 372 Q328 330 304 300" stroke="#ffa477" stroke-width="15" fill="none" stroke-linecap="round"/>
+            <circle cx="301" cy="298" r="10" fill="#f3c19a"/>
+            <!-- arm out with wrench -->
+            <path d="M280 374 Q252 372 236 348" stroke="#ffa477" stroke-width="15" fill="none" stroke-linecap="round"/>
+            <g transform="rotate(-35 228 336)">
+              <rect x="222" y="300" width="12" height="48" rx="5" fill="#c7cfe6"/>
+              <path d="M214 300 a14 14 0 1 1 28 0 l-7 0 l0 -9 l-14 0 l0 9 z" fill="#c7cfe6"/>
+            </g>
+            <circle cx="234" cy="344" r="10" fill="#f3c19a"/>
+            <!-- head -->
+            <circle cx="300" cy="338" r="25" fill="#f3c19a"/>
+            <circle cx="291" cy="338" r="3.2" fill="#24325a"/>
+            <circle cx="309" cy="338" r="3.2" fill="#24325a"/>
+            <path d="M289 348 Q300 358 311 348" stroke="#24325a" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="284" cy="347" r="4" fill="#ff9d6b" opacity=".6"/><circle cx="316" cy="347" r="4" fill="#ff9d6b" opacity=".6"/>
+            <!-- ranger campaign hat -->
+            <ellipse cx="300" cy="318" rx="46" ry="10" fill="#b8894a"/>
+            <path d="M272 318 Q274 288 300 282 Q326 288 328 318 Z" fill="#d9ad6a"/>
+            <path d="M300 285 L300 300 M288 292 L292 303 M312 292 L308 303" stroke="#8a6332" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="273" y="309" width="54" height="8" fill="#24325a"/>
+          </g>
+          <!-- wind lines -->
+          <g stroke="#a9bdf5" stroke-width="4" stroke-linecap="round">
+            <path d="M398 360 H440"/><path d="M410 380 H468"/><path d="M160 300 H200"/>
+          </g>
+        </svg>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 50 C 240 10, 480 90, 720 50 S 1200 10, 1440 50 L1440 90 L0 90 Z" fill="#ffffff"/>
+        <path d="M0 62 C 260 30, 500 95, 760 62 S 1220 30, 1440 62" stroke="#ffa477" stroke-width="3" fill="none"/>
+      </svg>
+    </section>
 
-  <footer>Mon–Sat 7am–7pm · Sample data for demonstration only</footer>
+    <section class="trust" aria-label="Why homeowners choose us">
+      <div class="wrap">
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 3v6c0 5-3.5 9-7 11-3.5-2-7-6-7-11V5z"/><path d="M9 12l2 2 4-4"/></svg>
+          <div><b>Licensed and insured</b><span>Background-checked techs</span></div>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><b>Open 24/7</b><span>Nights, weekends, holidays</span></div>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+          <div><b>4.9 average rating</b><span>From 1,200+ reviews (sample)</span></div>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+          <div><b>Financing available</b><span>Low monthly payments</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="services">
+      <div class="wrap">
+        <div class="head">
+          <h2>What we fix</h2>
+          <p>From a dripping faucet to a new tankless water heater, one call or chat gets the right Ranger to your door.</p>
+        </div>
+        <div class="services">
+          <a class="svc urgent" href="#emergency">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M12 10v4M12 17h.01"/></svg>
+            <h3>Emergency plumbing</h3>
+            <p>Burst pipes, flooding, and sewage backups. A Ranger on the way, day or night.</p>
+            <span class="more">Get help now</span>
+          </a>
+          <a class="svc" href="#book">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h7v4H4zM11 11h5a3 3 0 0 1 3 3v2"/><path d="M19 19.5c0 .8-.7 1.5-1.5 1.5S16 20.3 16 19.5c0-1 1.5-2.5 1.5-2.5s1.5 1.5 1.5 2.5z"/></svg>
+            <h3>Leak detection and repair</h3>
+            <p>Faucets, toilets, fixtures, and hidden slab leaks found without tearing up your floors.</p>
+            <span class="more">Book a repair</span>
+          </a>
+          <a class="svc" href="#book">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 8c0 1.5 4 1.5 4 3s-4 1.5-4 3"/><path d="M9 21v1M15 21v1"/></svg>
+            <h3>Water heaters</h3>
+            <p>Repair, replacement, and tankless installs. Most tank swaps done the same day.</p>
+            <span class="more">Get a quote</span>
+          </a>
+          <a class="svc" href="#book">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M8 12a4 4 0 0 1 4-4"/><circle cx="12" cy="12" r="1.5"/></svg>
+            <h3>Drain cleaning</h3>
+            <p>Slow sinks, clogged showers, and kitchen lines cleared with snaking or hydro-jetting.</p>
+            <span class="more">Clear my drain</span>
+          </a>
+          <a class="svc" href="#book">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16h20"/><path d="M5 16V9h14v7"/><path d="M9 9V6h6v3"/><circle cx="16" cy="12.5" r="1.5"/></svg>
+            <h3>Sewer line services</h3>
+            <p>Camera inspections, root removal, and trenchless repairs that save your yard.</p>
+            <span class="more">Schedule an inspection</span>
+          </a>
+          <a class="svc" href="#book">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1.5 18h-7z"/><path d="M7.5 9c2 1 7 1 9 0"/></svg>
+            <h3>Water softeners and filtration</h3>
+            <p>Hard-water treatment and reverse osmosis for cleaner, better-tasting water.</p>
+            <span class="more">Test my water</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block emergency" id="emergency">
+      <div class="wrap">
+        <div class="intro">
+          <span class="tag">Water where it shouldn't be?</span>
+          <h2>Three things to do while we're on the way</h2>
+          <p>Our team answers around the clock and dispatches the on-call Ranger. These steps help limit the damage until we arrive.</p>
+          <a class="btn btn-navy" href="tel:5550100187">Call the emergency line</a>
+        </div>
+        <ol class="steps">
+          <li><b>Shut off your main water valve</b><span>It's usually where the water line enters the house, near the meter, or in the garage. Turn it clockwise until it stops.</span></li>
+          <li><b>Turn off the water heater</b><span>Set a gas heater to "pilot" or switch off the breaker for an electric one. This protects the tank while the water is off.</span></li>
+          <li><b>Message or call us</b><span>Tell us what you're seeing. We'll confirm your address, give you an arrival window, and text you when your Ranger is close.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="offers">
+      <div class="wrap">
+        <div class="head">
+          <h2>Current offers</h2>
+          <p class="sample">Sample offers for demonstration only.</p>
+        </div>
+        <div class="offers">
+          <div class="offer">
+            <div class="amt">$50 off</div>
+            <h3>Any plumbing repair</h3>
+            <p>Mention this offer when you book online, by chat, or by phone.</p>
+            <span class="fine">One per household. Residential repairs only.</span>
+          </div>
+          <div class="offer">
+            <div class="amt">$89</div>
+            <h3>Drain clearing</h3>
+            <p>Single accessible drain line cleared by snaking. Camera check available.</p>
+            <span class="fine">Main sewer lines quoted separately.</span>
+          </div>
+          <div class="offer">
+            <div class="amt">$750 off</div>
+            <h3>Tankless water heater</h3>
+            <p>Endless hot water and lower energy bills. Financing available.</p>
+            <span class="fine">With full installation. Subject to approval.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="club" style="padding-top:0">
+      <div class="wrap">
+        <div class="club">
+          <div>
+            <h2>Join the Ranger Club</h2>
+            <p>One yearly plumbing checkup, priority scheduling, and member pricing on every repair. Most members say the water heater flush alone pays for it.</p>
+            <a class="btn btn-orange" href="#book">See membership details</a>
+          </div>
+          <ul class="perks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><div><b>Priority scheduling</b><span>Members go to the front of the line, even on busy days.</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><div><b>Annual whole-home inspection</b><span>Includes a water heater flush and pressure check.</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><div><b>15% off repairs</b><span>Plus no after-hours fees, ever.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:0">
+      <div class="wrap">
+        <div class="head">
+          <h2>Neighbors the Rangers rescued</h2>
+          <div class="rating"><span class="stars" aria-hidden="true">★★★★★</span> 4.9 <span class="sample">(sample reviews for demonstration)</span></div>
+        </div>
+        <div class="reviews">
+          <figure class="review">
+            <blockquote>Our water heater started leaking on a Sunday night. They answered right away, walked me through shutting off the water, and had someone here before 9.</blockquote>
+            <footer><b>Dana P.</b>Riverbend · Water heater replacement</footer>
+          </figure>
+          <figure class="review">
+            <blockquote>The price they quoted was the price I paid. No upsell, no surprises. Marco even showed me the camera footage of the drain.</blockquote>
+            <footer><b>Luis G.</b>Oak Hollow · Drain cleaning</footer>
+          </figure>
+          <figure class="review">
+            <blockquote>I booked through the website chat in about two minutes and got a text when the plumber was 15 minutes out. Easiest service call I've had.</blockquote>
+            <footer><b>Priya S.</b>Cedar Flats · Leak repair</footer>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="area" style="padding-top:0">
+      <div class="wrap area">
+        <div>
+          <h2>Proudly local to Riverbend</h2>
+          <p style="color:var(--muted);margin-top:14px">Our Rangers live in the communities they serve, so help is usually close by.</p>
+          <ul class="towns">
+            <li>Riverbend</li><li>Oak Hollow</li><li>Cedar Flats</li><li>Millbrook</li><li>Stone Creek</li><li>Lakeview</li>
+          </ul>
+        </div>
+        <div class="hours">
+          <h3>Hours</h3>
+          <dl>
+            <dt>Office</dt><dd>Mon–Sat, 7:00 AM–7:00 PM</dd>
+            <dt>Emergencies</dt><dd>24 hours, 7 days a week</dd>
+            <dt>Online chat</dt><dd>Always on</dd>
+          </dl>
+          <div class="ctas">
+            <a class="btn btn-orange" href="#book">Book online</a>
+            <a class="btn btn-navy" href="tel:5550100187">(555) 010-0187</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div>
+        <a class="brand" href="#" aria-label="Drain Rangers Plumbing home">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 2l19 6v14c0 12-8.5 20-19 24C13.5 42 5 34 5 22V8z" fill="#4a67e6"/>
+            <path d="M24 12c5 6.5 9 10.5 9 16a9 9 0 0 1-18 0c0-5.5 4-9.5 9-16z" fill="#ffa477"/>
+            <path d="M20 29a4 4 0 0 0 4 4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span><b>DRAIN RANGERS</b><small>Plumbing · Drains · Water Heaters</small></span>
+        </a>
+        <p style="margin-top:16px">Residential and light commercial plumbing. Fast rescues, fair prices, friendly people.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul><li><a href="#emergency">Emergency plumbing</a></li><li><a href="#services">Leak repair</a></li><li><a href="#services">Water heaters</a></li><li><a href="#services">Drain cleaning</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul><li><a href="#club">Ranger Club</a></li><li><a href="#offers">Offers</a></li><li><a href="#area">Service area</a></li><li><a href="#">Careers</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul><li><a href="tel:5550100187">(555) 010-0187</a></li><li>hello@drainrangers.example</li><li>Mon–Sat 7am–7pm</li><li>Emergencies 24/7</li></ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Drain Rangers Plumbing (fictional company) · License #000000 (sample)</span>
+      <span>Sample data for demonstration only</span>
+    </div>
+  </footer>
 
   <!-- ===== PASTE NEXT CHAT WIDGET SNIPPET BELOW THIS LINE ===== -->
-
+<!-- Start of NextivaCX Widget -->
+<script type="module">
+window.thrioParams = {
+  "protocol": "https",
+  "host": "uw1-1.prod.nextiva.io",
+  "tenantId": "adamrobinsonprodnexarscale",
+  "campaignId": "6b0ef86ca191573c2828f841",
+  "surveyId": "6b296d8f92e5d09074d71cac"
+};
+</script>
+<script src="https://storage.googleapis.com/thrio-public-prod-files/thriowidgets-1.4.6.js" type="module"></script>
+<!-- End of NextivaCX Widget -->
 </body>
 </html>
