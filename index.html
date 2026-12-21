@@ -4,28 +4,261 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Webchat Demos</title>
+  <title>NEXT Demo Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { margin:0; font:16px/1.5 system-ui, sans-serif; background:#f6f7f9; color:#1b1f24; }
-    main { max-width:720px; margin:0 auto; padding:48px 16px; }
-    h1 { margin:0 0 4px; }
-    p { margin:0 0 32px; color:#5f6b7a; }
-    ul { list-style:none; padding:0; display:grid; gap:12px; }
-    a { display:block; padding:16px 20px; background:#fff; border:1px solid #e3e7ec;
-        border-radius:12px; color:inherit; text-decoration:none; font-weight:600; }
-    a:hover { border-color:#2563eb; }
+    :root{
+      --bg:#f4f6fb; --paper:#ffffff; --ink:#24325a; --muted:#5f6b8a; --line:#dfe5f2;
+      --accent:#4a67e6; --peach:#ffb38a; --sky:#dbe6ff; --mint:#d6f3e9; --lilac:#ebe7ff; --butter:#fff1c7;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font:16px/1.6 "Manrope",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+    h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;font-stretch:115%;margin:0;line-height:1.1;color:var(--ink)}
+    a{color:inherit}
+    a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+    /* Hero */
+    .hero{background:var(--sky);position:relative;overflow:hidden}
+    .hero .wrap{padding:56px 20px 72px}
+    .kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.75);border:1px solid #c8d6fb;border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px;margin-bottom:18px}
+    .kicker i{width:8px;height:8px;border-radius:50%;background:#2fbf71;display:block}
+    .hero h1{font-size:clamp(36px,5vw,56px);font-weight:900;letter-spacing:-.02em}
+    .hero p{font-size:18px;color:#45537a;margin:16px 0 0;max-width:34em}
+
+    /* Toolbar */
+    .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:-26px 0 28px;position:relative;z-index:2}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;background:var(--paper);padding:8px;border-radius:14px;border:1px solid var(--line);box-shadow:0 6px 20px rgba(36,50,90,.06)}
+    .chip{border:0;background:transparent;font:inherit;font-weight:700;font-size:14px;color:var(--muted);padding:8px 14px;border-radius:10px;cursor:pointer}
+    .chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+    .search{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0 14px;height:52px;min-width:260px;box-shadow:0 6px 20px rgba(36,50,90,.06)}
+    .search svg{width:18px;height:18px;color:var(--muted);flex:none}
+    .search input{border:0;outline:0;font:inherit;width:100%;background:transparent;color:var(--ink)}
+
+    /* Cards */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:40px}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+    .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(36,50,90,.10)}
+    @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+    .thumb{height:150px;position:relative;display:grid;place-items:center}
+    .thumb svg{width:120px;height:120px}
+    .status{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.9);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px}
+    .status i{width:7px;height:7px;border-radius:50%;display:block}
+    .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+    .industry{font-size:13px;font-weight:700;color:var(--muted)}
+    .card h3{font-size:22px;font-weight:850}
+    .scenario{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px}
+    .scenario b{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+    .tags{display:flex;flex-wrap:wrap;gap:6px}
+    .tag{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+    .actions{display:flex;gap:10px;margin-top:auto;padding-top:6px}
+    .btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:12px;font:inherit;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;border:1.5px solid transparent}
+    .btn-primary{background:var(--ink);color:#fff}
+    .btn-primary:hover{background:var(--accent)}
+    .btn-ghost{flex:0 0 auto;padding:0 14px;background:#fff;border-color:var(--line);color:var(--ink)}
+    .btn-ghost:hover{border-color:var(--accent)}
+    .btn-disabled{background:var(--bg);color:var(--muted);cursor:default;border-color:var(--line)}
+    .card.planned .thumb svg{opacity:.55}
+    .btn svg{width:17px;height:17px}
+
+    /* Add new card */
+    .card.add{border:2px dashed #c3cde6;background:transparent;justify-content:center;align-items:center;text-align:center;padding:28px;min-height:360px}
+    .card.add:hover{transform:none;box-shadow:none}
+    .card.add .plus{width:56px;height:56px;border-radius:16px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;margin:0 auto 14px}
+    .card.add p{color:var(--muted);font-size:14px;margin:8px 0 0}
+    .card.add code{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px}
+
+    .empty{display:none;text-align:center;color:var(--muted);padding:40px 0 60px}
+    footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
+    footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+    .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    @media (max-width:960px){.grid{grid-template-columns:1fr 1fr}}
+    @media (max-width:620px){.grid{grid-template-columns:1fr}.search{min-width:0;width:100%}.toolbar{margin-top:-22px}}
   </style>
 </head>
 <body>
-  <main>
-    <h1>Webchat Demos</h1>
-    <p>Mock customer sites with the NEXT chat widget.</p>
-    <ul>
-      <!-- Add one line per demo -->
-      <li><a href="sample-dental/">Harbor Light Dental (sample)</a></li>
-      <li><a href="sample-plumbing/">Drain Rangers (sample)</a></li>
-      <li><a href="sample-vet/">Maple Grove Animal Clinic (sample)</a></li>
-    </ul>
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="kicker"><i></i>Internal demo library</span>
+        <h1>Pick an industry. Start a conversation.</h1>
+        <p>Each demo is a sample business with NEXT on its website. Choose an industry, open a demo, and start a chat or call.</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="Filter by industry" id="chips"></div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search demos" aria-label="Search demos">
+      </label>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty">No demos match that search.</p>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <span>All businesses, people and data on these sites are fictional samples.</span>
+      <span>For internal demos only</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ===== ADD A DEMO: copy one block below and change the values =====
+       status: "ready" (polished site), "basic" (simple site, needs a refresh) or "planned" (not built yet)
+       art:    "plumbing", "dental", "vet", "finance", "property", "retail" or "generic"                       */
+    var DEMOS = [
+      {
+        name: "Drain Rangers",
+        url: "sample-plumbing/",
+        industry: "Home & field services",
+        art: "plumbing",
+        color: "#dbe6ff",
+        status: "ready",
+        scenario: "After-hours burst pipe: XBert triages, books the on-call plumber and texts a confirmation.",
+        tags: ["Web chat", "Voice", "Scheduling"]
+      },
+      {
+        name: "Harbor Light Dental",
+        url: "sample-dental/",
+        industry: "Healthcare & dental",
+        art: "dental",
+        color: "#d6f3e9",
+        status: "basic",
+        scenario: "A new patient books a cleaning and asks what to bring to the first visit.",
+        tags: ["Web chat", "Scheduling"]
+      },
+      {
+        name: "Maple Grove Animal Clinic",
+        url: "sample-vet/",
+        industry: "Healthcare & dental",
+        art: "vet",
+        color: "#ebe7ff",
+        status: "basic",
+        scenario: "A returning pet owner requests a prescription refill and NextIQ recalls the pet's history.",
+        tags: ["Web chat", "Refills"]
+      },
+      {
+        name: "Insurance agency",
+        url: "#",
+        industry: "Insurance & financial services",
+        art: "finance",
+        color: "#fff1c7",
+        status: "planned",
+        scenario: "A policyholder reports a fender-bender after hours. XBert verifies them, starts the claim and texts next steps.",
+        tags: ["Voice", "Verification", "Claims intake"]
+      },
+      {
+        name: "Property management",
+        url: "#",
+        industry: "Real estate & property",
+        art: "property",
+        color: "#dcecfb",
+        status: "planned",
+        scenario: "A tenant reports no hot water at night. XBert logs the work order and dispatches the on-call maintenance tech.",
+        tags: ["Web chat", "Voice", "Work orders"]
+      },
+      {
+        name: "Retail store",
+        url: "#",
+        industry: "Retail & hospitality",
+        art: "retail",
+        color: "#fde3ea",
+        status: "planned",
+        scenario: "A shopper asks where their order is and whether an item is in stock at the nearest store.",
+        tags: ["Web chat", "SMS", "Order status"]
+      }
+    ];
+
+    var ART = {
+      plumbing: '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="#fff" opacity=".7"/><path d="M60 22c13 17 24 28 24 43a24 24 0 0 1-48 0c0-15 11-26 24-43z" fill="#ffa477"/><path d="M50 68a10 10 0 0 0 10 10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><g transform="rotate(40 84 82)"><rect x="80" y="70" width="9" height="34" rx="4" fill="#24325a"/><path d="M74 72a10 10 0 1 1 21 0h-5v-7h-11v7z" fill="#24325a"/></g></svg>',
+      dental: '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="#fff" opacity=".7"/><path d="M38 40c0-10 9-14 16-11 4 2 8 2 12 0 7-3 16 1 16 11 0 8-3 13-4 20-2 10-3 26-9 26-5 0-5-16-9-16s-4 16-9 16c-6 0-7-16-9-26-1-7-4-12-4-20z" fill="#fff" stroke="#3aa37f" stroke-width="4" stroke-linejoin="round"/><path d="M84 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#3aa37f"/></svg>',
+      vet: '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="#fff" opacity=".7"/><g fill="#6b56d6"><ellipse cx="60" cy="72" rx="17" ry="14"/><ellipse cx="38" cy="54" rx="7" ry="9"/><ellipse cx="50" cy="40" rx="7" ry="9"/><ellipse cx="70" cy="40" rx="7" ry="9"/><ellipse cx="82" cy="54" rx="7" ry="9"/></g><path d="M60 64v14M53 71h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
+      finance: '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="#fff" opacity=".7"/><path d="M60 26l26 10v18c0 18-11 30-26 36-15-6-26-18-26-36V36z" fill="#e2a52b"/><path d="M50 58l7 7 14-15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      property: '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="#fff" opacity=".7"/><path d="M30 58L60 34l30 24v28a4 4 0 0 1-4 4H34a4 4 0 0 1-4-4z" fill="#3f8fd2"/><rect x="52" y="66" width="16" height="24" rx="2" fill="#fff"/><circle cx="64" cy="78" r="1.8" fill="#3f8fd2"/></svg>',
+      retail: '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="#fff" opacity=".7"/><path d="M36 46h48l-4 40a4 4 0 0 1-4 4H44a4 4 0 0 1-4-4z" fill="#e0638a"/><path d="M48 50v-8a12 12 0 0 1 24 0v8" stroke="#24325a" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',
+      generic: '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="#fff" opacity=".7"/><rect x="30" y="36" width="60" height="40" rx="12" fill="#4a67e6"/><path d="M46 76l-6 12 16-12" fill="#4a67e6"/><circle cx="48" cy="56" r="4" fill="#fff"/><circle cx="60" cy="56" r="4" fill="#fff"/><circle cx="72" cy="56" r="4" fill="#fff"/></svg>'
+    };
+    var STATUS = { ready: { label: "Ready to demo", color: "#2fbf71" }, basic: { label: "Basic site", color: "#f0a43a" }, planned: { label: "Coming soon", color: "#9aa5c4" } };
+
+    var grid = document.getElementById("grid"), chipsEl = document.getElementById("chips"),
+        q = document.getElementById("q"), empty = document.getElementById("empty"), toast = document.getElementById("toast");
+    var active = "All";
+
+    function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+    function cardHTML(d){
+      var st = STATUS[d.status] || STATUS.basic;
+      return '<article class="card' + (d.status === "planned" ? ' planned' : '') + '">' +
+        '<div class="thumb" style="background:' + esc(d.color || "#dbe6ff") + '">' +
+          '<span class="status"><i style="background:' + st.color + '"></i>' + st.label + '</span>' +
+          (ART[d.art] || ART.generic) +
+        '</div>' +
+        '<div class="body">' +
+          '<span class="industry">' + esc(d.industry) + '</span>' +
+          '<h3>' + esc(d.name) + '</h3>' +
+          '<div class="scenario"><b>Suggested scenario</b>' + esc(d.scenario) + '</div>' +
+          '<div class="tags">' + d.tags.map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div>' +
+          (d.status === "planned"
+            ? '<div class="actions"><span class="btn btn-disabled">In planning</span></div>'
+            : '<div class="actions">' +
+            '<a class="btn btn-primary" href="' + esc(d.url) + '">Open demo' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>' +
+            '<button class="btn btn-ghost" type="button" data-copy="' + esc(d.url) + '" aria-label="Copy link to ' + esc(d.name) + '">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>' +
+          '</div>') +
+        '</div>' +
+      '</article>';
+    }
+
+    var addCard = '<div class="card add"><div><div class="plus"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#4a67e6" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>' +
+      '<h3 style="font-size:18px">Add a demo</h3><p>Add a folder with the site, then add one entry to <code>DEMOS</code> in this page.</p></div></div>';
+
+    function render(){
+      var term = q.value.trim().toLowerCase();
+      var list = DEMOS.filter(function(d){
+        var inCat = active === "All" || d.industry === active;
+        var hay = (d.name + " " + d.industry + " " + d.scenario + " " + d.tags.join(" ")).toLowerCase();
+        return inCat && (!term || hay.indexOf(term) !== -1);
+      });
+      grid.innerHTML = list.map(cardHTML).join("") + (term || active !== "All" ? "" : addCard);
+      empty.style.display = list.length ? "none" : "block";
+    }
+
+    function renderChips(){
+      var cats = ["All"].concat(DEMOS.map(function(d){ return d.industry; }).filter(function(v,i,a){ return a.indexOf(v) === i; }));
+      chipsEl.innerHTML = cats.map(function(c){
+        return '<button class="chip" type="button" aria-pressed="' + (c === active) + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+      }).join("");
+    }
+
+    chipsEl.addEventListener("click", function(e){
+      var b = e.target.closest(".chip"); if (!b) return;
+      active = b.getAttribute("data-cat"); renderChips(); render();
+    });
+    q.addEventListener("input", render);
+
+    grid.addEventListener("click", function(e){
+      var b = e.target.closest("[data-copy]"); if (!b) return;
+      var link = new URL(b.getAttribute("data-copy"), location.href).href;
+      function done(){ toast.textContent = "Link copied"; toast.classList.add("show"); setTimeout(function(){ toast.classList.remove("show"); }, 1600); }
+      if (navigator.clipboard) { navigator.clipboard.writeText(link).then(done, function(){ prompt("Copy this link:", link); }); }
+      else { prompt("Copy this link:", link); }
+    });
+
+    renderChips(); render();
+  </script>
 </body>
 </html>
